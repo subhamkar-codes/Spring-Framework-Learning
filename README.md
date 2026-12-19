@@ -18,6 +18,7 @@ Spring-Framework-Learning/
 ├── BeanInitializationDemo/
 ├── BeanScopeDemo/
 ├── CircularDependencyDemo/
+├── BeanLifeCycleDemo/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -33,6 +34,7 @@ Spring-Framework-Learning/
 | `BeanInitializationDemo` | Eager and lazy bean initialization, and `@Lazy` (see below) |
 | `BeanScopeDemo` | Bean scopes: singleton and prototype (see below) |
 | `CircularDependencyDemo` | Two beans that depend on each other, and how to break the cycle (see below) |
+| `BeanLifeCycleDemo` | The bean life cycle: initialization and destruction callbacks, and Aware interfaces (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -102,6 +104,63 @@ Other scopes, used in web applications: request, session and application.
 - **Lazy initialization:** the bean is created only when it is first needed.
 - Singleton beans are eager by default. Prototype beans are created only when they are requested.
 - `@Lazy` delays creating a bean until it is first needed.
+
+## ♻️ BeanLifeCycleDemo: What I Learned
+
+Spring creates a bean, manages it, and destroys it.
+
+### Bean definition
+
+Before creating an object, Spring reads a bean definition. It holds the bean name, the bean class, the scope, whether the bean is lazy, and its dependencies.
+
+### Life cycle of a singleton bean
+
+A singleton bean is eager, so it goes through these steps when the container starts:
+
+1. The IoC container starts.
+2. Spring reads the configuration.
+3. Spring reads the bean definitions.
+4. The object is created (the constructor runs).
+5. Dependencies are injected.
+6. The Aware interfaces are called.
+7. The initialization callbacks run.
+8. The bean is ready.
+9. The destruction callbacks run when the context is closed (`context.close()`).
+10. The bean is destroyed.
+
+### Callback methods
+
+A callback method is a method that Spring calls itself, at a fixed point in the life cycle.
+
+**Initialization callbacks**
+
+| Way | How |
+|-----|-----|
+| `InitializingBean` | Implement the interface and its `afterPropertiesSet()` method |
+| Init method | `@Bean(initMethod = "name")` |
+| `@PostConstruct` | An annotation from the Jakarta annotation library |
+
+**Destruction callbacks**
+
+| Way | How |
+|-----|-----|
+| `DisposableBean` | Implement the interface and its `destroy()` method |
+| Destroy method | `@Bean(destroyMethod = "name")` |
+| `@PreDestroy` | An annotation from the Jakarta annotation library |
+
+### Aware interfaces
+
+A bean can implement an Aware interface so that Spring hands it something about the container:
+
+- `BeanNameAware`: Spring calls `setBeanName(String name)` with the bean's name.
+- `ApplicationContextAware`: Spring calls `setApplicationContext(...)` with the application context.
+
+### What the demo does
+
+- `CartService` builds its map in the constructor, fills it in a `@PostConstruct` method and clears it in a `@PreDestroy` method.
+- `UserService` implements `BeanNameAware` and `ApplicationContextAware`.
+- `OrderService` gets `PaymentService` through constructor injection.
+- `Main` creates the context from `AppConfig`, uses the beans, and then closes the context.
 
 ## 🛠️ Technologies
 
