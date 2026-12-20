@@ -19,6 +19,7 @@ Spring-Framework-Learning/
 ├── BeanScopeDemo/
 ├── CircularDependencyDemo/
 ├── BeanLifeCycleDemo/
+├── XMLBasedConfigDemo/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -35,6 +36,7 @@ Spring-Framework-Learning/
 | `BeanScopeDemo` | Bean scopes: singleton and prototype (see below) |
 | `CircularDependencyDemo` | Two beans that depend on each other, and how to break the cycle (see below) |
 | `BeanLifeCycleDemo` | The bean life cycle: initialization and destruction callbacks, and Aware interfaces (see below) |
+| `XMLBasedConfigDemo` | XML-based configuration: defining beans in XML, constructor and setter injection, and importing config files (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -161,6 +163,47 @@ A bean can implement an Aware interface so that Spring hands it something about 
 - `UserService` implements `BeanNameAware` and `ApplicationContextAware`.
 - `OrderService` gets `PaymentService` through constructor injection.
 - `Main` creates the context from `AppConfig`, uses the beans, and then closes the context.
+
+## 📄 XMLBasedConfigDemo: What I Learned
+
+Spring can read its configuration metadata in two ways: from annotations or from XML. Either way, the IoC container reads it and builds the beans.
+
+### Starting the container from XML
+
+The container is created with `ClassPathXmlApplicationContext("AppConfig.xml")`. It loads the XML file from the classpath, which here is the `resources` folder.
+
+### Defining and getting a bean
+
+A bean is defined with `<bean id="..." class="..."/>`. The `id` is the bean's name and `class` is its fully qualified class name.
+
+A bean can be fetched in three ways:
+
+| Way | Example |
+|-----|---------|
+| By type | `context.getBean(UserService.class)` |
+| By id | `(OrderService) context.getBean("orderService")`, which needs a cast |
+| By id and type | `context.getBean("orderService", OrderService.class)`, which needs no cast |
+
+### Dependency injection in XML
+
+| Kind | XML | Needs |
+|------|-----|-------|
+| Constructor injection | `<constructor-arg ref="upiPaymentService"/>` | A constructor with that parameter |
+| Setter injection | `<property name="paymentService" ref="paymentService"/>` | A setter, and a no-argument constructor |
+
+- `ref` points to another bean. `value` gives a plain value.
+- `<constructor-arg>` can pick the parameter by position (`index="0"`) or by name (`name="usernames"`).
+- A `List` is given with `<list>` and one `<value>` for each item.
+
+### Splitting the configuration
+
+`<import resource="beans.xml"/>` pulls another XML file into this one. `AppConfig.xml` imports `beans.xml` and `beans2.xml`, and `Main` loads only `AppConfig.xml`.
+
+### What the demo does
+
+- `PaymentService` is an interface with two implementations, `UPIPaymentService` and `CardPaymentService`. Both are defined as beans.
+- `OrderService` gets its payment service through constructor injection with `ref="upiPaymentService"`. Changing the `ref` to `cardPaymentService` switches the payment method.
+- `UserService` gets a list of usernames through a constructor argument defined in `beans2.xml`.
 
 ## 🛠️ Technologies
 
