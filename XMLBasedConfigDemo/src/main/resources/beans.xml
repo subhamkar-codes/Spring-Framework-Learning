@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <bean id = "paymentService"-->
+<!--          class="in.subham.payment.PaymentService">-->
+<!--           <constructor-arg index="0" value="UPI"/>-->
+<!--            <constructor-arg index="1" value="3"/>-->
+<!--    </bean>-->
+
+
+
+<!--    <bean id = "orderService"-->
+<!--          class="in.subham.OrderService">-->
+<!--        <property name="paymentService" ref ="paymentService"/>-->
+<!--    </bean>-->
+
+
+<!--    <bean id = "orderService"-->
+<!--          class="in.subham.OrderService">-->
+<!--       <constructor-arg ref="paymentService"/>-->
+<!--    </bean>-->
+
+<!--    <bean id = "orderService2" class="in.subham.OrderService"/>-->
+<!--    <bean id="userService" class="in.subham.UserService">-->
+<!--            <constructor-arg value="Subham"/>-->
+<!--    </bean>-->
+
+    <bean id="upiPaymentService" class="in.subham.payment.UPIPaymentService"/>
+    <bean id="cardPaymentService" class="in.subham.payment.CardPaymentService"/>
+    <bean id="orderService" class="in.subham.OrderService">
+        <constructor-arg ref="upiPaymentService"/>
+    </bean>
+
+
+
+
+</beans>
