@@ -20,6 +20,7 @@ Spring-Framework-Learning/
 ├── CircularDependencyDemo/
 ├── BeanLifeCycleDemo/
 ├── XMLBasedConfigDemo/
+├── SpringBootCoreDemo2/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -37,6 +38,7 @@ Spring-Framework-Learning/
 | `CircularDependencyDemo` | Two beans that depend on each other, and how to break the cycle (see below) |
 | `BeanLifeCycleDemo` | The bean life cycle: initialization and destruction callbacks, and Aware interfaces (see below) |
 | `XMLBasedConfigDemo` | XML-based configuration: defining beans in XML, constructor and setter injection, and importing config files (see below) |
+| `SpringBootCoreDemo2` | Spring Boot basics: starter dependencies and what `@SpringBootApplication` combines (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -205,11 +207,36 @@ A bean can be fetched in three ways:
 - `OrderService` gets its payment service through constructor injection with `ref="upiPaymentService"`. Changing the `ref` to `cardPaymentService` switches the payment method.
 - `UserService` gets a list of usernames through a constructor argument defined in `beans2.xml`.
 
+## 🚀 SpringBootCoreDemo2: What I Learned
+
+Spring Boot is configured the annotation-based way.
+
+### Starter dependencies
+
+A Spring Boot project gets its dependencies through **Spring Boot starters**. A starter is a ready-made dependency that is added to `pom.xml`.
+
+### `@SpringBootApplication`
+
+`@SpringBootApplication` goes on the main application class (`SpringBootCoreDemo2Application`). It combines three annotations:
+
+| Annotation | What it is |
+|------------|------------|
+| `@SpringBootConfiguration` | The same as `@Configuration` |
+| `@ComponentScan` | Scans for components, starting from the scan base package |
+| `@EnableAutoConfiguration` | Turns on Spring Boot's auto-configuration |
+
+The scan base package is the package of the main application class, so a bean must live in that package or one of its sub-packages to be found.
+
+### What the demo has
+
+The main application class `SpringBootCoreDemo2Application`, with `OrderService` and `PaymentService` in the same package.
+
 ## 🛠️ Technologies
 
 - Java
 - Maven
 - Spring Framework
+- Spring Boot
 - IntelliJ IDEA
 
 ## 🎯 Goals
