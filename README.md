@@ -21,6 +21,7 @@ Spring-Framework-Learning/
 ├── BeanLifeCycleDemo/
 ├── XMLBasedConfigDemo/
 ├── SpringBootCoreDemo2/
+├── SpprinBootApplicationProperty/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -39,6 +40,7 @@ Spring-Framework-Learning/
 | `BeanLifeCycleDemo` | The bean life cycle: initialization and destruction callbacks, and Aware interfaces (see below) |
 | `XMLBasedConfigDemo` | XML-based configuration: defining beans in XML, constructor and setter injection, and importing config files (see below) |
 | `SpringBootCoreDemo2` | Spring Boot basics: starter dependencies and what `@SpringBootApplication` combines (see below) |
+| `SpprinBootApplicationProperty` | Spring Boot settings: `application.properties`, `@ConfigurationProperties` and `@Value`, and `ApplicationRunner` (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -230,6 +232,33 @@ The scan base package is the package of the main application class, so a bean mu
 ### What the demo has
 
 The main application class `SpringBootCoreDemo2Application`, with `OrderService` and `PaymentService` in the same package.
+
+## ⚙️ SpprinBootApplicationProperty: What I Learned
+
+Spring Boot reads settings from `application.properties` in the `resources` folder, and the code can read those values in two ways.
+
+### `application.properties`
+
+Settings are written as `key = value` lines. This demo has four keys under the prefix `payment-properties`: `type`, `retryCount`, `enabled` and `timeout`.
+
+### `@ConfigurationProperties`
+
+- `@ConfigurationProperties(prefix = "payment-properties")` on a class (here `PaymentProperties`) makes Spring Boot fill the class's fields from the keys that start with that prefix, through the setters.
+- `PaymentProperties` is also a `@Component`, so it can be injected like any other bean.
+
+### `@Value`
+
+`@Value("${key}")` injects a single property into a field or a constructor parameter. The text after a colon, as in `${key:default}`, is the default used when the key is missing.
+
+### `ApplicationRunner`
+
+A class that implements `ApplicationRunner` has its `run` method called by Spring Boot once the application has started. `DemoRunner` uses it to print the settings.
+
+### What the demo does
+
+- `PaymentProperties` holds the four settings.
+- `PaymentGetaway` gets `PaymentProperties` through constructor injection and exposes the values.
+- `DemoRunner` calls `PaymentGetaway.print()` when the application starts.
 
 ## 🛠️ Technologies
 
