@@ -22,6 +22,7 @@ Spring-Framework-Learning/
 ├── XMLBasedConfigDemo/
 ├── SpringBootCoreDemo2/
 ├── SpprinBootApplicationProperty/
+├── curdSpringBootDemo/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -41,6 +42,7 @@ Spring-Framework-Learning/
 | `XMLBasedConfigDemo` | XML-based configuration: defining beans in XML, constructor and setter injection, and importing config files (see below) |
 | `SpringBootCoreDemo2` | Spring Boot basics: starter dependencies and what `@SpringBootApplication` combines (see below) |
 | `SpprinBootApplicationProperty` | Spring Boot settings: `application.properties`, `@ConfigurationProperties` and `@Value`, and `ApplicationRunner` (see below) |
+| `curdSpringBootDemo` | A layered REST API with a create endpoint, in progress, with more to come (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -259,6 +261,16 @@ A class that implements `ApplicationRunner` has its `run` method called by Sprin
 - `PaymentProperties` holds the four settings.
 - `PaymentGetaway` gets `PaymentProperties` through constructor injection and exposes the values.
 - `DemoRunner` calls `PaymentGetaway.print()` when the application starts.
+
+## 🧱 curdSpringBootDemo: What I Learned
+
+A practice REST API split into `StudentController`, `StudentService`, `StudentRepository` and the `Student` entity.
+
+- `POST /api/student` passes the request from controller to service to repository and returns `201 Created`.
+- It does not save to a database yet. The repository returns a hard-coded student.
+- `DataSourceAutoConfiguration` is excluded because no database is set up.
+
+**More to come:** this project is still in progress. Read and update are marked in the controller but not written yet, and saving to a database is still to be added.
 
 ## 🛠️ Technologies
 
