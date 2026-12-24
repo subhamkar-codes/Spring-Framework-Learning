@@ -264,14 +264,17 @@ A class that implements `ApplicationRunner` has its `run` method called by Sprin
 
 ## 🧱 curdSpringBootDemo: What I Learned
 
-A practice REST API split into `StudentController`, `StudentService`, `StudentRepository` and the `Student` entity.
+A REST API for students, split into controller, service, repository and entity, using Spring Data JPA and MySQL.
 
-- `POST /api/student` passes the request from controller to service to repository and returns `201 Created`.
-- It does not save to a database yet. The repository returns a hard-coded student.
-- `DataSourceAutoConfiguration` is excluded because no database is set up.
+| Method | Endpoint | Action |
+|--------|----------|--------|
+| POST | `/api/student/create` | Create a student |
+| GET | `/api/student/get/{id}` | Read one student |
+| GET | `/api/student/getAll` | Read all students |
+| PUT | `/api/student/update/{id}` | Update a student |
+| DELETE | `/api/student/delete/{id}` | Delete a student |
 
-**More to come:** this project is still in progress. Read and update are marked in the controller but not written yet, and saving to a database is still to be added.
-
+**More to come:** this project is still in progress.
 ## 🛠️ Technologies
 
 - Java
