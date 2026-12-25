@@ -265,14 +265,16 @@ A class that implements `ApplicationRunner` has its `run` method called by Sprin
 ## 🧱 curdSpringBootDemo: What I Learned
 
 A REST API for students, split into controller, service, repository and entity, using Spring Data JPA and MySQL.
-
 | Method | Endpoint | Action |
 |--------|----------|--------|
 | POST | `/api/student/create` | Create a student |
-| GET | `/api/student/get/{id}` | Read one student |
+| GET | `/api/student/get?id=1` | Read one student |
 | GET | `/api/student/getAll` | Read all students |
-| PUT | `/api/student/update/{id}` | Update a student |
-| DELETE | `/api/student/delete/{id}` | Delete a student |
+| PUT | `/api/student/update?id=1` | Update a student |
+| DELETE | `/api/student/delete?id=1` | Permanently delete |
+| PATCH | `<your fixed path>` | Soft delete |
+
+Soft delete sets `deleted = true`. The row stays in the database, and read and update skip it.
 
 **More to come:** this project is still in progress.
 ## 🛠️ Technologies
