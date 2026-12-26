@@ -23,6 +23,7 @@ Spring-Framework-Learning/
 ├── SpringBootCoreDemo2/
 ├── SpprinBootApplicationProperty/
 ├── curdSpringBootDemo/
+├── ServletCurdDemo/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -42,7 +43,8 @@ Spring-Framework-Learning/
 | `XMLBasedConfigDemo` | XML-based configuration: defining beans in XML, constructor and setter injection, and importing config files (see below) |
 | `SpringBootCoreDemo2` | Spring Boot basics: starter dependencies and what `@SpringBootApplication` combines (see below) |
 | `SpprinBootApplicationProperty` | Spring Boot settings: `application.properties`, `@ConfigurationProperties` and `@Value`, and `ApplicationRunner` (see below) |
-| `curdSpringBootDemo` | A layered REST API with a create endpoint, in progress, with more to come (see below) |
+| `curdSpringBootDemo` | A CRUD REST API with Spring Data JPA and MySQL, with soft delete (see below) |
+| `ServletCurdDemo` | CRUD with a plain servlet and in-memory storage, packaged as a WAR (see below) |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
@@ -265,6 +267,7 @@ A class that implements `ApplicationRunner` has its `run` method called by Sprin
 ## 🧱 curdSpringBootDemo: What I Learned
 
 A REST API for students, split into controller, service, repository and entity, using Spring Data JPA and MySQL.
+
 | Method | Endpoint | Action |
 |--------|----------|--------|
 | POST | `/api/student/create` | Create a student |
@@ -272,11 +275,26 @@ A REST API for students, split into controller, service, repository and entity, 
 | GET | `/api/student/getAll` | Read all students |
 | PUT | `/api/student/update?id=1` | Update a student |
 | DELETE | `/api/student/delete?id=1` | Permanently delete |
-| PATCH | `<your fixed path>` | Soft delete |
+| PATCH | Path being fixed | Soft delete |
 
 Soft delete sets `deleted = true`. The row stays in the database, and read and update skip it.
 
 **More to come:** this project is still in progress.
+
+## 🌐 ServletCurdDemo: What I Learned
+
+CRUD on users without Spring, using a Jakarta servlet on an external Tomcat.
+
+| Method | Endpoint | Action |
+|--------|----------|--------|
+| POST | `/users` | Create a user |
+| GET | `/users?id=1` | Read one user |
+| GET | `/users` | Read all users |
+| PUT | `/users?id=1` | Update a user |
+| DELETE | `/users?id=1` | Delete a user |
+
+Data is kept in a `HashMap`, so it is lost on restart. The project is packaged as `curd-app.war`.
+
 ## 🛠️ Technologies
 
 - Java
