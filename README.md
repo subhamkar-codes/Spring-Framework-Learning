@@ -24,6 +24,7 @@ Spring-Framework-Learning/
 ├── SpprinBootApplicationProperty/
 ├── curdSpringBootDemo/
 ├── ServletCurdDemo/
+├── SpringMVC/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -45,6 +46,7 @@ Spring-Framework-Learning/
 | `SpprinBootApplicationProperty` | Spring Boot settings: `application.properties`, `@ConfigurationProperties` and `@Value`, and `ApplicationRunner` (see below) |
 | `curdSpringBootDemo` | A CRUD REST API with Spring Data JPA and MySQL, with soft delete (see below) |
 | `ServletCurdDemo` | CRUD with a plain servlet and in-memory storage, packaged as a WAR (see below) |
+| `SpringMVC` | Spring MVC without Boot: embedded Tomcat, a manually registered `DispatcherServlet` and in-memory storage |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
