@@ -19,6 +19,8 @@ public class Student {
     private String email;
     private String subject;
     private Boolean deleted;
+    private String createdAt;
+    private String updatedAt;
 
     public Long getId() {
         return id;
@@ -74,5 +76,21 @@ public class Student {
 
     public void setDeleted(Boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public String getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
