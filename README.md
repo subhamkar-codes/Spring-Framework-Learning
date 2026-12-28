@@ -25,6 +25,7 @@ Spring-Framework-Learning/
 ├── curdSpringBootDemo/
 ├── ServletCurdDemo/
 ├── SpringMVC/
+├── curdDto/
 ├── demo/
 ├── .gitignore
 └── README.md
@@ -47,6 +48,7 @@ Spring-Framework-Learning/
 | `curdSpringBootDemo` | A CRUD REST API with Spring Data JPA and MySQL, with soft delete (see below) |
 | `ServletCurdDemo` | CRUD with a plain servlet and in-memory storage, packaged as a WAR (see below) |
 | `SpringMVC` | Spring MVC without Boot: embedded Tomcat, a manually registered `DispatcherServlet` and in-memory storage |
+| [`curdDto`](curdDto/) | REST API with request and response DTOs and validation on create |
 | `demo` | Practice project |
 
 ## 🌱 SpringCoreDemo: What I Learned
